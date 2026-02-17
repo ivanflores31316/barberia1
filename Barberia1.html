@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Barber Pro Studio</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Poppins:wght@300;400;600&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0f172a;
+            color: #f1f5f9;
+        }
+        .header-font {
+            font-family: 'Bebas Neue', cursive;
+        }
+        .glass-card {
+            background: rgba(30, 41, 59, 0.7);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .barber-pole {
+            background: repeating-linear-gradient(
+                45deg,
+                #ef4444,
+                #ef4444 10px,
+                #ffffff 10px,
+                #ffffff 20px,
+                #3b82f6 20px,
+                #3b82f6 30px,
+                #ffffff 30px,
+                #ffffff 40px
+            );
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-12">
+
+    <!-- Navegación -->
+    <nav class="sticky top-0 z-50 glass-card p-4 mb-6">
+        <div class="max-w-6xl mx-auto flex justify-between items-center">
+            <h1 class="text-3xl header-font tracking-widest text-white flex items-center gap-2">
+                <div class="w-2 h-8 barber-pole rounded-full"></div>
+                BARBER PRO STUDIO
+            </h1>
+            <div class="flex gap-4">
+                <button onclick="switchTab('booking')" class="hover:text-blue-400 transition">Agendar</button>
+                <button onclick="switchTab('admin')" class="hover:text-blue-400 transition">Admin</button>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-6xl mx-auto px-4">
+        
+        <!-- SECCIÓN: AGENDAR CITA -->
+        <section id="tab-booking" class="tab-content">
+            <div class="grid md:grid-cols-2 gap-8">
+                
+                <!-- Formulario -->
+                <div class="glass-card p-6 rounded-2xl">
+                    <h2 class="text-2xl font-semibold mb-6 flex items-center gap-2">
+                        <i class="fas fa-calendar-plus text-blue-400"></i> Nueva Cita
+                    </h2>
+                    
+                    <form id="appointment-form" class="space-y-4">
+                        <div>
+                            <label class="block text-sm text-gray-400 mb-1">Nombre Completo</label>
+                            <input type="text" id="cust-name" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+                        </div>
+                        
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1">Servicio</label>
+                                <select id="service" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+                                    <option value="Corte Clásico" data-price="15">Corte Clásico ($15)</option>
+                                    <option value="Barba Premium" data-price="10">Barba Premium ($10)</option>
+                                    <option value="Combo Imperial" data-price="22">Combo Imperial ($22)</option>
+                                    <option value="Limpieza Facial" data-price="12">Limpieza Facial ($12)</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1">Barbero</label>
+                                <select id="barber" class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+                                    <option value="Carlos">Carlos (Senior)</option>
+                                    <option value="Mateo">Mateo (Estilista)</option>
+                                    <option value="Luis">Luis (Maestro)</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1">Fecha</label>
+                                <input type="date" id="date" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+                            </div>
+                            <div>
+                                <label class="block text-sm text-gray-400 mb-1">Hora</label>
+                                <input type="time" id="time" required class="w-full bg-slate-800 border border-slate-700 rounded-lg px-4 py-2 focus:outline-none focus:border-blue-500">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 rounded-lg transition transform hover:scale-[1.02] active:scale-95">
+                            CONFIRMAR CITA
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Resumen/Info -->
+                <div class="space-y-6">
+                    <div class="glass-card p-6 rounded-2xl">
+                        <h2 class="text-xl font-semibold mb-4">Nuestros Servicios</h2>
+                        <div class="space-y-3">
+                            <div class="flex justify-between items-center p-3 bg-slate-800/50 rounded-lg">
+                                <span>Corte Clásico</span>
+                                <span class="font-bold text-blue-400">$15.00</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-800/50 rounded-lg">
+                                <span>Combo Imperial (Pelo + Barba)</span>
+                                <span class="font-bold text-blue-400">$22.00</span>
+                            </div>
+                            <div class="flex justify-between items-center p-3 bg-slate-800/50 rounded-lg">
+                                <span>Limpieza Facial Profunda</span>
+                                <span class="font-bold text-blue-400">$12.00</span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="relative rounded-2xl overflow-hidden h-48 bg-slate-800 flex items-center justify-center">
+                        <div class="absolute inset-0 opacity-40">
+                             <img src="https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&q=80&w=1000" class="w-full h-full object-cover" alt="Barber Shop">
+                        </div>
+                        <div class="relative text-center p-4">
+                            <p class="text-xl italic font-light italic">"El estilo es la única forma de decir quién eres sin tener que hablar."</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN: PANEL ADMINISTRACIÓN -->
+        <section id="tab-admin" class="tab-content hidden">
+            <div class="grid md:grid-cols-3 gap-6 mb-8">
+                <div class="glass-card p-6 rounded-2xl border-l-4 border-blue-500">
+                    <p class="text-gray-400 text-sm">Citas Hoy</p>
+                    <h3 class="text-3xl font-bold" id="stat-today">0</h3>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border-l-4 border-green-500">
+                    <p class="text-gray-400 text-sm">Ingresos Estimados</p>
+                    <h3 class="text-3xl font-bold" id="stat-revenue">$0.00</h3>
+                </div>
+                <div class="glass-card p-6 rounded-2xl border-l-4 border-purple-500">
+                    <p class="text-gray-400 text-sm">Total Clientes</p>
+                    <h3 class="text-3xl font-bold" id="stat-total">0</h3>
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl overflow-hidden">
+                <div class="p-6 border-b border-slate-700 flex justify-between items-center">
+                    <h2 class="text-xl font-bold">Gestión de Agenda</h2>
+                    <button onclick="clearAllAppointments()" class="text-xs text-red-400 hover:text-red-300 underline">Borrar Historial</button>
+                </div>
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left">
+                        <thead class="bg-slate-800 text-gray-400 text-sm">
+                            <tr>
+                                <th class="p-4">Cliente</th>
+                                <th class="p-4">Servicio</th>
+                                <th class="p-4">Barbero</th>
+                                <th class="p-4">Fecha/Hora</th>
+                                <th class="p-4">Acción</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointments-list">
+                            <!-- Inyectado por JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Notificación Toast -->
+    <div id="toast" class="fixed bottom-6 right-6 bg-green-600 text-white px-6 py-3 rounded-xl shadow-2xl transform translate-y-24 transition duration-300 opacity-0 pointer-events-none">
+        <span id="toast-message">Cita agendada con éxito</span>
+    </div>
+
+    <script>
+        let appointments = JSON.parse(localStorage.getItem('barber_appointments')) || [];
+
+        // Cambiar pestañas
+        function switchTab(tab) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.getElementById(`tab-${tab}`).classList.remove('hidden');
+            if (tab === 'admin') renderAdmin();
+        }
+
+        // Manejar envío de formulario
+        document.getElementById('appointment-form').addEventListener('submit', function(e) {
+            e.preventDefault();
+            
+            const serviceEl = document.getElementById('service');
+            const selectedService = serviceEl.options[serviceEl.selectedIndex];
+
+            const newAppointment = {
+                id: Date.now(),
+                customer: document.getElementById('cust-name').value,
+                service: serviceEl.value,
+                price: parseFloat(selectedService.dataset.price),
+                barber: document.getElementById('barber').value,
+                date: document.getElementById('date').value,
+                time: document.getElementById('time').value
+            };
+
+            appointments.push(newAppointment);
+            saveData();
+            showToast("¡Cita agendada correctamente!");
+            this.reset();
+        });
+
+        function saveData() {
+            localStorage.setItem('barber_appointments', JSON.stringify(appointments));
+            renderAdmin();
+        }
+
+        function renderAdmin() {
+            const list = document.getElementById('appointments-list');
+            const today = new Date().toISOString().split('T')[0];
+            
+            list.innerHTML = '';
+            
+            if (appointments.length === 0) {
+                list.innerHTML = `<tr><td colspan="5" class="p-8 text-center text-gray-500">No hay citas registradas.</td></tr>`;
+            }
+
+            let revenue = 0;
+            let todayCount = 0;
+
+            // Ordenar por fecha y hora
+            appointments.sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+
+            appointments.forEach(app => {
+                revenue += app.price;
+                if(app.date === today) todayCount++;
+
+                const row = document.createElement('tr');
+                row.className = "border-b border-slate-700 hover:bg-slate-800/30 transition";
+                row.innerHTML = `
+                    <td class="p-4 font-semibold">${app.customer}</td>
+                    <td class="p-4 text-sm text-gray-300">${app.service}</td>
+                    <td class="p-4">
+                        <span class="bg-blue-900/40 text-blue-300 text-xs px-2 py-1 rounded">${app.barber}</span>
+                    </td>
+                    <td class="p-4 text-sm">
+                        <div class="font-bold">${app.date}</div>
+                        <div class="text-gray-400">${app.time}</div>
+                    </td>
+                    <td class="p-4 text-right">
+                        <button onclick="deleteAppointment(${app.id})" class="text-red-500 hover:text-red-400 p-2">
+                            <i class="fas fa-trash"></i>
+                        </button>
+                    </td>
+                `;
+                list.appendChild(row);
+            });
+
+            // Actualizar Stats
+            document.getElementById('stat-today').innerText = todayCount;
+            document.getElementById('stat-revenue').innerText = `$${revenue.toFixed(2)}`;
+            document.getElementById('stat-total').innerText = appointments.length;
+        }
+
+        function deleteAppointment(id) {
+            appointments = appointments.filter(a => a.id !== id);
+            saveData();
+            showToast("Cita eliminada", "bg-red-600");
+        }
+
+        function clearAllAppointments() {
+            if(confirm("¿Estás seguro de que deseas borrar toda la agenda?")) {
+                appointments = [];
+                saveData();
+            }
+        }
+
+        function showToast(msg, bgColor = "bg-green-600") {
+            const toast = document.getElementById('toast');
+            const message = document.getElementById('toast-message');
+            toast.className = `fixed bottom-6 right-6 ${bgColor} text-white px-6 py-3 rounded-xl shadow-2xl transition duration-300 z-50`;
+            message.innerText = msg;
+            
+            toast.style.opacity = "1";
+            toast.style.transform = "translateY(0)";
+            
+            setTimeout(() => {
+                toast.style.opacity = "0";
+                toast.style.transform = "translateY(24px)";
+            }, 3000);
+        }
+
+        // Pre-cargar fecha de hoy en el input
+        window.onload = () => {
+            const today = new Date().toISOString().split('T')[0];
+            document.getElementById('date').min = today;
+            renderAdmin();
+        };
+    </script>
+</body>
+</html>
